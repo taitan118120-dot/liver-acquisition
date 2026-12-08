@@ -56,7 +56,12 @@ var GENERIC_WORDS = (
   'スクール ツール システム テンプレ テンプレート ガイド マニュアル レベル フォロワー リスナー ファン ギフト ' +
   'ポイント キャンペーン フランチャイズ コンサル コンサルタント サービス プラン ニュース ' +
   'おすすめ オススメ レビュー トラブル ワーク ネット ウェブ web pc ok ng faq pdf ' +
-  'ジャパン japan メディア media エンタメ エンターテイメント エンターテインメント entertainment'
+  'ジャパン japan メディア media エンタメ エンターテイメント エンターテインメント entertainment ' +
+  // 2026-12-08 試運転で社名と誤判定された一般語
+  'エイジェンシー マネージメント クリエイト クリエイター チューバー ブイ オフィス office プロジェクト project ' +
+  'ショップ shop ストア store スタジオ studio バリュー value ファイブ five ワン one スター star キング king ' +
+  'プライム prime ライズ rise ネオン neon ノバ nova ズー zoo デュオ duo with ウィズ 1st 123 口コミ ' +
+  'ライバーズ livers 17ライブ イチナナライブ tiktoklive ティックトックライブ wifi top トップ'
 ).split(/\s+/);
 
 /* ---------------- 判定ロジック（Google広告に依存しない部分） ---------------- */
@@ -92,6 +97,8 @@ function looksLikeBrand(run) {
   if (!BRAND_CHARS.test(compact)) return false;
   // カタカナ1語で3文字以下（「ウィズ」「プラス」など）は一般語と区別できないので対象外
   if (run.indexOf(' ') === -1 && /^[\u30a1-\u30fa\u30fc]+$/.test(compact) && compact.length <= 3) return false;
+  // 「40代」「50代」などの年代は社名ではない
+  if (/^\d+代$/.test(compact)) return false;
   return true;
 }
 
@@ -220,7 +227,9 @@ function runForCampaign(campaignName) {
   var positives = [];
   var kwRows = AdsApp.search(
     'SELECT ad_group_criterion.keyword.text FROM keyword_view ' +
-    'WHERE campaign.name = ' + q + " AND ad_group_criterion.status != 'REMOVED'");
+    'WHERE campaign.name = ' + q + " AND ad_group_criterion.status != 'REMOVED' " +
+    // keyword_view には広告グループ単位の除外キーワードも入るので、除外を外す（入れると全部「登録キーワード」扱いになる）
+    'AND ad_group_criterion.negative = FALSE');
   while (kwRows.hasNext()) positives.push(kwRows.next().adGroupCriterion.keyword.text);
 
   // CVが出た検索語句（全キャンペーン横断で守る）
