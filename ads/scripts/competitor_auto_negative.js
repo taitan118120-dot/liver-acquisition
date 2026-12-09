@@ -45,10 +45,10 @@ var GENERIC_WORDS = (
   'agent agency production management manager liver live streamer partner group official inc co ltd llc corp ' +
   // 会社の種類
   '会社 株式 株式会社 合同 合同会社 有限 有限会社 法人 個人 ' +
-  // 配信アプリ（社名ではない）
+  // 自社が扱う配信アプリ（Pococha・TikTok LIVE）と汎用SNS。社名ではない。
+  // 扱っていないアプリ（17LIVE・ミラティブ・SHOWROOM・IRIAM・BIGO 等）はここに入れない＝社名と同じく除外対象にする（2026-12-09）
   'ポコチャ ぽこちゃ ポコ チャ チャライ バー pococha tiktok tik tok ティック トック ティックトック トッ カー トッカー ' +
-  'ティックトッカー tiktoker ティクトク 17 17live イチナナ ふわっち ミラティブ mirrativ showroom ショールーム ' +
-  'iriam イリアム bigo ビゴ ハクナ hakuna palmu パルム youtube ユーチューブ instagram インスタ sns line ライン ' +
+  'ティックトッカー tiktoker ティクトク 17 youtube ユーチューブ instagram インスタ sns line ライン ' +
   'vtuber ブイチューバー バーチャル ライブコマース ' +
   // 意図・条件を表すカタカナ／英字（社名判定で誤爆しやすいもの）
   'ビジネス サポート ノウハウ コツ メリット デメリット リスク ノルマ ボーナス ダイヤ ランク ランキング リスト ' +
@@ -61,7 +61,7 @@ var GENERIC_WORDS = (
   'エイジェンシー マネージメント クリエイト クリエイター チューバー ブイ オフィス office プロジェクト project ' +
   'ショップ shop ストア store スタジオ studio バリュー value ファイブ five ワン one スター star キング king ' +
   'プライム prime ライズ rise ネオン neon ノバ nova ズー zoo デュオ duo with ウィズ 1st 123 口コミ ' +
-  'ライバーズ livers 17ライブ イチナナライブ tiktoklive ティックトックライブ wifi top トップ'
+  'ライバーズ livers tiktoklive ティックトックライブ wifi top トップ'
 ).split(/\s+/);
 
 /* ---------------- 判定ロジック（Google広告に依存しない部分） ---------------- */
