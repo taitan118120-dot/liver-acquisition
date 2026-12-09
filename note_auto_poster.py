@@ -119,28 +119,42 @@ def get_hashtags_for_article(article_num):
 # その人たちが見ているのは下のタグで、配信の内輪タグ（配信のコツ/継続/マネジメント…）ではない。
 # 以前は「10本に満たない分だけ」汎用タグで埋めていたので、HASHTAG_MAP を10本
 # 書き切った記事（#171以降）にはこの枠が1本も入らなくなっていた。
-NATIVE_TAG_SLOTS = 3
-NATIVE_TAGS_COMMON = ["最近の学び", "仕事について話そう", "キャリア", "お金の勉強"]
-NATIVE_TAGS_LIVER = ["在宅ワーク", "スマホ副業", "稼ぎ方"]   # 代理店記事には合わないので分ける
-# 枠を空けるときに先に落とす固有タグ（スキ中央値が1前後だったもの。左ほど先に落とす）
+#
+# 2026-12-09 再測定（直近110本・JST 9〜13時台に公開した93本だけで比較＝時刻の影響を除いた値。
+# 数字は公開24時間以内の外部スキ平均、カッコ内はそのタグが無い記事の平均）:
+#   最近の学び 1.46(0.95) / 在宅ワーク 1.68(1.08) / お金の勉強 1.75(1.16) / キャリア 1.60(1.10) /
+#   スマホ副業 1.60(1.19) / 仕事について話そう 1.33(1.17)
+#   稼ぎ方 0.64(1.34) / コミュニケーション 0.40 / ポコチャ 0.29 / 話し方 0.50 / 配信のコツ 0.70
+# → 最近の学び（ライバー記事は 在宅ワーク も）は母数が大きく差も大きいので毎回固定。
+#   回遊枠を3→4本に広げ、残りは次点グループから記事番号seedで選ぶ。
+#   記事側（HASHTAG_MAP）に 仕事について話そう が書いてあると以前はそれが枠を取り、
+#   ほぼ全記事で最弱の回遊タグが入っていた。今は記事側の指定より実測の強さを優先する。
+#   9月時点で強かったが今回逆転した 稼ぎ方 はプールから外して低価値側へ回した。
+NATIVE_TAG_SLOTS = 4
+NATIVE_TAGS_FIXED = ["最近の学び"]
+NATIVE_TAGS_FIXED_LIVER = ["在宅ワーク"]            # 代理店記事には合わないので分ける
+NATIVE_TAGS_TIER2 = ["お金の勉強", "キャリア"]
+NATIVE_TAGS_TIER2_LIVER = ["スマホ副業"]
+NATIVE_TAGS_TIER2_AGENCY = ["仕事について話そう"]
+# 枠を空けるときに先に落とす固有タグ（外部スキが平均を下回ったもの。左ほど先に落とす）
 LOW_VALUE_TAGS = ["毎日note", "継続", "配信のコツ", "独立", "マネジメント",
+                  "稼ぎ方", "コミュニケーション", "ポコチャ",
                   "働き方", "ビジネス", "話し方", "メンタル", "初心者"]
 
 
 def mix_native_tags(tags, seed=None):
     """固有タグ（検索・分類用）を先頭に残しつつ、NATIVE_TAG_SLOTS 本は必ず
-    note利用者が回遊しているタグにする。seed（記事番号）で選択を固定し、
-    poster と ensure_tags が同じ記事に別のタグを付けないようにする。"""
+    note利用者が回遊しているタグにする（固定枠＋次点グループからseedで選択）。
+    seed（記事番号）で選択を固定し、poster と ensure_tags が同じ記事に
+    別のタグを付けないようにする。"""
     import random as _random
     tags = [t for i, t in enumerate(tags) if t and t not in tags[:i]]
-    pool = list(NATIVE_TAGS_COMMON)
-    if not any("代理店" in t for t in tags):
-        pool += NATIVE_TAGS_LIVER
-    native = [t for t in tags if t in pool][:NATIVE_TAG_SLOTS]
+    agency = any("代理店" in t for t in tags)
+    native = list(NATIVE_TAGS_FIXED) + ([] if agency else list(NATIVE_TAGS_FIXED_LIVER))
+    tier2 = list(NATIVE_TAGS_TIER2) + (NATIVE_TAGS_TIER2_AGENCY if agency else NATIVE_TAGS_TIER2_LIVER)
+    _random.Random(seed).shuffle(tier2)
+    native += tier2[:NATIVE_TAG_SLOTS - len(native)]
     topical = [t for t in tags if t not in native]
-    extras = [t for t in pool if t not in native]
-    _random.Random(seed).shuffle(extras)
-    native += extras[:NATIVE_TAG_SLOTS - len(native)]
 
     room = 10 - len(native)
     for low in LOW_VALUE_TAGS:

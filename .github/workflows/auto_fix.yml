@@ -89,12 +89,30 @@ jobs:
     timeout-minutes: 5
     permissions:
       issues: write
+      actions: read   # 「Note記事 自動投稿」が実際に投稿したかをステップ結果で見る
     steps:
       - name: Close matching failure issue
         uses: actions/github-script@v7
         with:
           script: |
             const run = context.payload.workflow_run;
+            // 「Note記事 自動投稿」は2026-12-09から30分おきに起動し、投稿窓(JST)の外の回は
+            // 何もせず緑で終わる（note_slot.py）。その空振りを「復旧」と数えると、
+            // 本物の失敗Issueが30分で閉じてしまう。実際に投稿ステップが成功した回だけを復旧とみなす。
+            if (run.name === 'Note記事 自動投稿') {
+              const { data } = await github.rest.actions.listJobsForWorkflowRunAttempt({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                run_id: run.id,
+                attempt_number: run.run_attempt,
+              });
+              const posted = data.jobs.some(j => (j.steps || []).some(
+                s => s.name === 'Note.comに投稿' && s.conclusion === 'success'));
+              if (!posted) {
+                core.info('投稿しなかった回（投稿窓の外・本日公開済み）なので復旧とはみなさない');
+                return;
+              }
+            }
             const title = `ワークフロー失敗: ${run.name}`;
             const { data: existing } = await github.rest.issues.listForRepo({
               owner: context.repo.owner,

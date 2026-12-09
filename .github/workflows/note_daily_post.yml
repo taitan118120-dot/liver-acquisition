@@ -2,28 +2,33 @@ name: Note記事 自動投稿
 
 on:
   schedule:
-    # 1日1回投稿（JST 8:03）。2026-07-29にユーザー指示で日3回→日1回へ変更。
-    # 記事の書き溜めペースに投稿ペースを合わせ、在庫切れによる停止を起きにくくする。
+    # 30分おきに終日起動し、実際に投稿するかは note_slot.py が JST の実時刻で決める
+    # （1日1本は変わらない。窓 JST 09:00-13:59、手前に来た回は 09:20 まで待つ）。
     #
-    # 【着弾遅延について / 2026-09-11 計測・対処しない判断】
-    # Actions の schedule 遅延で、実際の着弾は JST 9:48〜10:46（狙いから1h45m〜2h43m遅れ）。
-    # 直近12日ぶん: 09-10 09:59 / 09-09 10:11 / 09-08 10:06 / 09-07 09:51 / 09-06 09:48 /
-    # 09-05 09:49 / 09-04 09:54 / 09-03 10:04 / 09-02 09:58 / 09-01 10:46 / 08-31 10:20 /
-    # 08-30 10:11（すべてJST・全て success）。
-    # Threads は同じ遅延で「いちばん読まれない時間帯」に落ちてリーチが半減したので
-    # 終日起動＋JSTウィンドウ判定に切り替えたが（threads/threads_slot.py。IGも同型だったが
-    # 2026-09-16に撤去済み）、
-    # Noteは記事公開なので着弾時刻がリーチをほぼ左右しない（流入はGEO/検索が主・
-    # [[project_ai_geo_channel]]）。一方でウィンドウ方式は「窓に入る回が無ければその日0本」
-    # という新しい欠品の型を作る。毎日必ず1本出ている現状のほうが得なので、ここは変えない。
-    # 変える必要が出るとしたら、遅延が伸びて日付をまたぎ始めたとき（1日2本/0本が起きる）。
-    - cron: '3 23 * * *'     # JST 08:03（UTC 23:03 前日）
+    # 以前は JST 8:03 の cron 1本で、2026-09 の着弾は 9:48〜10:46 だったので
+    # 「着弾時刻はリーチを左右しない」として据え置いていた。2026-12 に前提が崩れた:
+    #  - schedule 遅延が4〜24時間に伸び、着弾が 20:40 / 翌03:06 / 07:02 / 20:29 /
+    #    17:06 / 16:36 … に散った。12/02 は0本、12/04 は2本（日付またぎ）。
+    #  - 外部スキ（自スキ除く）の公開24h平均は 9時台2.1 / 10〜13時台1.0〜1.4 /
+    #    14時台0.33 / 15時以降0。12月の9本は6本が窓外に落ちて全部0スキだった。
+    # 詳細は note_slot.py の docstring。分は毎時0/15/30/45を避ける（混雑して遅延が伸びる）。
+    - cron: '23,53 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:
         description: 'Dry run（投稿せず確認のみ）'
         required: false
         default: 'false'
+      ignore_window:
+        description: '投稿窓(JST)を無視して即投稿する'
+        type: boolean
+        default: false
+
+# 二重投稿・git競合を防ぐ。窓の手前で待っている回がある間に起動した回は後ろに並び、
+# 先の回が公開した後に「本日公開済み」で抜ける。
+concurrency:
+  group: note-daily-post
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -34,29 +39,68 @@ env:
 jobs:
   post-article:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # 早着した回は 09:20 まで最大5時間半待つ（note_slot.WAIT_LOOKAHEAD_MIN）。
+    # ホストランナーの上限6時間に収める。投稿処理そのものは従来どおり15分以内。
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: 投稿窓の判定（JST）
+        id: gate
+        shell: bash
+        run: |
+          if [ "${{ inputs.ignore_window }}" = "true" ] || [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            echo "[GATE] 手動実行（ignore_window / dry_run）→ 窓判定をスキップ"
+            echo "should_post=true" >> "$GITHUB_OUTPUT"
+            echo "wait_sec=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # 標準ライブラリだけで動くので setup-python より前に置ける
+          python3 note_slot.py --check
+
+      - name: 判定結果
+        if: steps.gate.outputs.should_post != 'true'
+        run: echo "${{ steps.gate.outputs.reason }} → 今回は投稿しません"
+
+      - name: 窓の開始まで待機（早着した回のみ）
+        if: steps.gate.outputs.should_post == 'true' && steps.gate.outputs.wait_sec != '' && steps.gate.outputs.wait_sec != '0'
+        run: |
+          echo "${{ steps.gate.outputs.wait_sec }}秒待機します"
+          sleep ${{ steps.gate.outputs.wait_sec }}
+
+      - name: 最新のmainに合わせる（待機中に進んだ分）
+        if: steps.gate.outputs.should_post == 'true' && steps.gate.outputs.wait_sec != '' && steps.gate.outputs.wait_sec != '0'
+        run: |
+          git fetch --depth=1 origin main
+          git reset --hard origin/main
+          # 待っている間に手動投稿などで今日の分が出ていないか、もう一度確かめる
+          python3 note_slot.py --check | tee /tmp/gate2.txt
+          if grep -q "本日は .* に公開済み" /tmp/gate2.txt; then
+            echo "SKIP_AFTER_WAIT=1" >> "$GITHUB_ENV"
+          fi
+
       - uses: actions/setup-python@v6
+        if: steps.gate.outputs.should_post == 'true' && env.SKIP_AFTER_WAIT != '1'
         with:
           python-version: '3.11'
 
       - name: Playwrightブラウザをキャッシュ
+        if: steps.gate.outputs.should_post == 'true' && env.SKIP_AFTER_WAIT != '1'
         uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-v1
 
       - name: 依存パッケージインストール
+        if: steps.gate.outputs.should_post == 'true' && env.SKIP_AFTER_WAIT != '1'
         run: |
           pip install requests playwright
           playwright install --with-deps chromium
 
       - name: "Note.comに投稿"
-        if: github.event.inputs.dry_run != 'true'
+        if: github.event.inputs.dry_run != 'true' && steps.gate.outputs.should_post == 'true' && env.SKIP_AFTER_WAIT != '1'
         env:
           NOTE_EMAIL: ${{ secrets.NOTE_EMAIL }}
           NOTE_PASSWORD: ${{ secrets.NOTE_PASSWORD }}
@@ -64,7 +108,7 @@ jobs:
         run: python note_auto_poster.py --post-latest
 
       - name: ログイン失敗時の診断情報をアップロード
-        if: failure()
+        if: failure() && steps.gate.outputs.should_post == 'true'
         uses: actions/upload-artifact@v5
         with:
           name: login-diagnostics-${{ github.run_id }}
@@ -73,7 +117,7 @@ jobs:
           retention-days: 7
 
       - name: ログを保存
-        if: always()
+        if: always() && steps.gate.outputs.should_post == 'true' && env.SKIP_AFTER_WAIT != '1'
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
