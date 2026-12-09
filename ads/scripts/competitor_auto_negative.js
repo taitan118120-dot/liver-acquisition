@@ -24,7 +24,7 @@ var CONFIG = {
   // 自動除外をかけるキャンペーン（完全一致の名前）。A（ライバー募集）は地名・事務所探しが正しい客なので入れない。
   CAMPAIGNS: ['TAITANPRO_代理店パートナー'],
   // true のあいだは「追加する予定の語」をログに出すだけで、何も変更しない。
-  DRY_RUN: true,
+  DRY_RUN: false,
   LOOKBACK_DAYS: 30,
   CONV_GUARD_DAYS: 365,
   MAX_ADD_PER_RUN: 400,
