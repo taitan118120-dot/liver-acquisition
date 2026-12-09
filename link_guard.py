@@ -58,22 +58,18 @@ KNOWN_DEAD = ["lin.ee/816qtxyj"]
 # ── 読者の目に触れるコンテンツファイル ──
 CONTENT_GLOBS = [
     "blog/articles_note/*.md",
-    "threads/threads_posts.json",
     "lp/**/*.html",
     "line_bot/messages.py",
     "line_bot/config.py",
     "config.py",
     "note_article_generator.py",
-    "threads/threads_content.py",
     # X の投稿キュー posts/*.json と cloud_post.py は 2026-11-02 のX自動化撤去で削除した。
     # instagram/ig_posts.json と ig_viral_generator.py は 2026-09-16 のIG恒久停止で
     # 走査対象から外した（[[project_ig_retired]]）。投稿される経路がもう無い。
-    # DMテンプレ（見込み客に直接送られる＝最も目に触れるコンテンツ）
-    # 2026-08-01: templates/dm_model_scout.txt が404の告知先を長期間載せていたが
-    # 走査対象外だったため一度も検知できなかった。その再発防止。
-    "templates/*.txt",          # dm_sender.py がファイル直読みする本番テンプレ
-    "liver_app/db.py",          # _DEFAULT_*_TEMPLATE にLPのURLが埋まっている
-    "x_app/db.py",              # 同上（X版）
+    # Threads のキューと生成器（threads/threads_posts.json・threads_content.py）は、
+    # 2026-11-25 に Threads 自動投稿を止めたので 2026-12-09 に外した。
+    # DMテンプレ（templates/*.txt・liver_app/db.py・x_app/db.py）も同じ日に外した。
+    # コールドDMはもうやらず、DMアプリの本番（Fly）も 2026-09-07 に削除済みで、送られる経路が無い。
     # ブログ記事（生成側テンプレと生成済み記事の両方）
     # 2026-08-12: blog/generate_articles.py が実在しないアンカー
     # https://taitan-pro-lp.netlify.app/#apply を長期間埋め込んでおり（cecb291で解消済み）、

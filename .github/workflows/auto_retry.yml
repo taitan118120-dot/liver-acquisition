@@ -14,9 +14,8 @@ on:
   workflow_run:
     workflows:
       # X系（投稿自動進化・自動投稿・週次分析）は 2026-11-02 のX自動化撤去で削除した。
-      - Threads自動投稿
+      # Threads系（自動投稿・トークン更新）は 2026-11-25 に停止したので、2026-12-09 に外した。
       - Note記事 自動投稿
-      - Threadsトークン更新
     types:
       - completed
 
