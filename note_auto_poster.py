@@ -1259,6 +1259,7 @@ def update_article(article_num, key_map=None, dry_run=False, accept_fuzzy=False)
         # ローカルMarkdownには「あわせて読みたい」が無いので、そのまま上書きすると
         # 公開側に入っていたブロックを毎回消してしまう（2026-08-28の実測で、
         # boost済み17本がこの経路の一括更新で剥がれていた）。更新時も組み直す。
+        body_html = _with_early_cta(title, body_html)
         body_html, _related_keys = _with_internal_links(title, body_html, key=key)
 
         _inplace_update_note(key, note_id, title, body_html)
@@ -1419,6 +1420,32 @@ def _links_catalog(m):
                   f"{type(e).__name__}: {e}")
             _links_catalog_cache = {}
     return dict(_links_catalog_cache)
+
+
+def _with_early_cta(title, body_html):
+    """冒頭CTA（🎁 先に特典だけ受け取るのもOK）が原稿に無ければ、最初の見出しの直前に入れる。
+
+    冒頭CTAは原稿mdに書く運用だったが、2026-12-12に #299-304 の6本が原稿ごと
+    抜けたまま在庫に入り、公開した #304 を導線番犬が赤で拾った。原稿の書き忘れで
+    公開物から導線が欠けないよう、公開の一部としてここでも保証する。
+    ⚠️ 内部リンク（_with_internal_links）より先に呼ぶこと。関連ブロックの <h3> が
+       「最初の見出し」になると CTA が末尾寄りに入る（note_funnel_guard.py の実測）。
+    文面・判定（代理店記事は代理店向け特典）は note_early_cta_publish が正本。
+    失敗しても公開は止めない（抜けは note_funnel_guard.py が拾う）。
+    """
+    try:
+        from note_early_cta_publish import EARLY_MARK, early_html_for
+    except Exception as e:
+        print(f"  [early-cta] モジュール読み込み失敗のためスキップ: {type(e).__name__}: {e}")
+        return body_html
+    if EARLY_MARK in body_html:
+        return body_html
+    m = re.search(r"<h[1-4][\s>]", body_html)
+    if not m:
+        print("  [early-cta] 見出しが無く挿入位置を決められないためスキップ")
+        return body_html
+    print("  [early-cta] 原稿に冒頭CTAが無いため挿入")
+    return body_html[:m.start()] + early_html_for(title) + body_html[m.start():]
 
 
 def _with_internal_links(title, body_html, key=None):
@@ -1690,6 +1717,7 @@ def post_article(article_num, dry_run=False):
     # 後付けにすると記事が一度リンク0で世に出るうえ、PUTが1回増える。
     # カバー・重複ガードを抜けた＝実際に投稿する時点まで来てから組む
     # （dry-run や公開中止のためにPV APIを叩かない）。
+    body_html = _with_early_cta(title, body_html)
     body_html, _related_keys = _with_internal_links(title, body_html)
 
     email, password = get_credentials()
