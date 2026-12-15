@@ -237,6 +237,16 @@
    "hit": "数万円"
   },
   {
+   "where": "blog/articles_note/252_ライブ配信を毎日できないときは毎日配信しなくても続く枠の組み方.md",
+   "reason": "断定・保証表現",
+   "hit": "確実に"
+  },
+  {
+   "where": "blog/articles_note/256_ライバースカウトとは仕事の中身と声をかける場所.md",
+   "reason": "断定・保証表現",
+   "hit": "必ず月"
+  },
+  {
    "where": "blog/articles_note/26_ライバー副業バレない.md",
    "reason": "断定・保証表現",
    "hit": "保証"
@@ -282,11 +292,6 @@
    "hit": "契約期間"
   },
   {
-   "where": "blog/articles_note/32_ライバー事務所移籍変更方法.md",
-   "reason": "他社を下げる書き方",
-   "hit": "多くの事務所"
-  },
-  {
    "where": "blog/articles_note/33_ライブ配信アプリ比較.md",
    "reason": "取扱外プラットフォーム",
    "hit": "17LIVE"
@@ -322,11 +327,6 @@
    "hit": "17LIVE"
   },
   {
-   "where": "blog/articles_note/39_ライバー代理店稼げる収入リアル.md",
-   "reason": "断定・保証表現",
-   "hit": "安定して稼"
-  },
-  {
    "where": "blog/articles_note/40_ライバー事務所の仕組み報酬体系完全図解.md",
    "reason": "禁止語「手数料」",
    "hit": "手数料"
@@ -347,11 +347,6 @@
    "hit": "17LIVE"
   },
   {
-   "where": "blog/articles_note/47_副業月5万在宅.md",
-   "reason": "確定レンジ未満の少額表記（月15万が下限）",
-   "hit": "月5万"
-  },
-  {
    "where": "blog/articles_note/48_Pocochaライバー始め方完全ガイド.md",
    "reason": "取扱外プラットフォーム",
    "hit": "17LIVE"
@@ -360,16 +355,6 @@
    "where": "blog/articles_note/49_Pocochaダイヤ換金完全ガイド.md",
    "reason": "禁止語「手数料」",
    "hit": "手数料"
-  },
-  {
-   "where": "blog/articles_note/49_Pocochaダイヤ換金完全ガイド.md",
-   "reason": "根拠なしの実績誇張",
-   "hit": "数千"
-  },
-  {
-   "where": "blog/articles_note/49_Pocochaダイヤ換金完全ガイド.md",
-   "reason": "少額表記（数万円/お小遣い程度）",
-   "hit": "数万円"
   },
   {
    "where": "blog/articles_note/50_TikTokLIVE収益化完全ガイド.md",
@@ -490,16 +475,6 @@
    "where": "blog/articles_note/59_ライバーなるには.md",
    "reason": "根拠なしの実績誇張",
    "hit": "何百人"
-  },
-  {
-   "where": "blog/articles_note/60_スカウトDM返信率.md",
-   "reason": "取扱外プラットフォーム",
-   "hit": "ふわっち"
-  },
-  {
-   "where": "blog/articles_note/60_スカウトDM返信率.md",
-   "reason": "根拠なしの実績誇張",
-   "hit": "数千"
   },
   {
    "where": "blog/articles_note/61_PocochaTikTokLIVE比較.md",
@@ -663,6 +638,7 @@
    "lead_magnet/liver_starter_guide.html",
    "lp/agency/index.html",
    "lp/beginner/index.html",
+   "lp/google7675434cfa2a4357.html",
    "lp/liver/index.html",
    "lp/sidejob/index.html"
   ],
@@ -832,13 +808,85 @@
    "blog/articles_note/234_代理店担当ライバーから身バレつきまといの相談を受けたとき.md",
    "blog/articles_note/235_代理店担当ライバーの配信時間が決まらないとき.md",
    "blog/articles_note/236_石川金沢でライバー事務所を探している人へ.md",
+   "blog/articles_note/237_家でできる仕事未経験から始めやすい在宅の仕事.md",
+   "blog/articles_note/238_夜だけできる在宅の副業仕事終わりの時間で続けやすい仕事.md",
+   "blog/articles_note/239_副業禁止でもライブ配信はできる就業規則で確かめること.md",
    "blog/articles_note/23_ライブ配信市場将来性.md",
+   "blog/articles_note/240_50代女性が在宅でできる仕事未経験から選ぶ考え方.md",
+   "blog/articles_note/241_40代から在宅の副業を始めるなら未経験でも続けやすい仕事.md",
+   "blog/articles_note/242_60代からライブ配信は始められる定年前後から始める人の準備.md",
+   "blog/articles_note/243_資格なしでできる在宅ワーク主婦が未経験から始めやすい仕事.md",
+   "blog/articles_note/244_ライバーマネージャーの求人は在宅でできるフルリモートの仕事内容.md",
+   "blog/articles_note/245_ライバーのスカウトDMのバイトは怪しい仕事の中身と見分け方.md",
+   "blog/articles_note/246_ライバーマネージャーは副業でできる会社員が本業と両立する時間の使い方.md",
+   "blog/articles_note/247_金沢石川でライバーの求人バイトを探している人へ.md",
+   "blog/articles_note/248_ライバー事務所の一次店設立はなぜ厳しいTikTokの新規受付と税金給料支払いの壁.md",
+   "blog/articles_note/249_ポコチャとはどんなアプリかほかの配信アプリとの違い.md",
    "blog/articles_note/24_ライバー事務所代理店.md",
+   "blog/articles_note/250_ライバー事務所はなぜ儲かるお金の流れと続く事務所の違い.md",
+   "blog/articles_note/251_歌枠のやり方は初めての歌枠で準備することと音源の考え方.md",
+   "blog/articles_note/252_ライブ配信を毎日できないときは毎日配信しなくても続く枠の組み方.md",
+   "blog/articles_note/253_ライバーマネージャーは業務委託雇用との違いと契約前に確かめること.md",
+   "blog/articles_note/254_ライバー事務所にスカウトされたら返事をする前に確かめること.md",
+   "blog/articles_note/255_ライブ配信は危ない始める前に知っておきたいリスクと自分を守る準備.md",
+   "blog/articles_note/256_ライバースカウトとは仕事の中身と声をかける場所.md",
+   "blog/articles_note/257_ライブ配信に疲れたときは配信後にぐったりする理由と続けられる量.md",
+   "blog/articles_note/258_同接とはライブ配信の同時接続数の意味と数字の見方.md",
+   "blog/articles_note/259_身内ノリの枠になっていない常連さんばかりで初見さんが入りにくい配信の直し方.md",
    "blog/articles_note/25_ライバーマネージャー.md",
+   "blog/articles_note/260_TikTokLIVEでギフトが制限されたら収益化ガイドラインとおすすめに出なくなる画面.md",
+   "blog/articles_note/261_ライバーとのトラブルはなぜ起きるライバーマネージャーが最初に決めておくこと.md",
+   "blog/articles_note/262_配信の枠とはライブ配信でよく聞く言い方と枠の種類.md",
+   "blog/articles_note/263_40代50代男性でもライバーはできる応援される理由と始め方.md",
+   "blog/articles_note/264_ライバースカウトのメッセージ例文最初の一通で伝えることと送ってはいけない文面.md",
+   "blog/articles_note/265_ポコチャはやめとけと言われる理由始める前に知っておきたいこと.md",
+   "blog/articles_note/266_ROM専とはライブ配信で見ているだけの人の意味と付き合い方.md",
+   "blog/articles_note/267_ライバーマネージャーに向いている人未経験資格なしでも続く人の特徴.md",
+   "blog/articles_note/268_TikTokLIVEとは仕組みと見る側配信する側でできること.md",
+   "blog/articles_note/269_ラジオ配信とは顔を出さずに声だけで話すライブ配信のやり方.md",
    "blog/articles_note/26_ライバー副業バレない.md",
+   "blog/articles_note/270_ライバーマネージャーは担当ライバーの何を記録する毎週見る数字と管理表の作り方.md",
+   "blog/articles_note/271_リスナーさんの名前が覚えられないときは常連さんの名前と話した内容を忘れないメモのしかた.md",
+   "blog/articles_note/272_常連さんとはライブ配信の常連さんの意味と常連さんができるまでの流れ.md",
+   "blog/articles_note/273_ライバーの目標はどう決めるライバーマネージャーが一緒に立てる月の目標と見直し方.md",
+   "blog/articles_note/274_ライバーと配信者の違いはYouTuberストリーマーとの違いとライバーの収入の仕組み.md",
+   "blog/articles_note/275_ライブ配信はスマホだけでできる最低限そろえるものとあとから足すもの.md",
+   "blog/articles_note/276_ポコチャのオフの日とはおやすみチケットとの違いと休みの日の過ごし方.md",
+   "blog/articles_note/277_ライバーマネージャーが担当ライバーに送るLINE例文場面別の文面と送るときの注意.md",
+   "blog/articles_note/278_ライバー事務所とは何をしてくれるところかフリーとの違いと入る前に確かめること.md",
+   "blog/articles_note/279_ライバーが辞める理由は続かなかった人がつまずいた7つの場面.md",
    "blog/articles_note/27_ライバー事務所おすすめランキング.md",
+   "blog/articles_note/280_ライバー育成とは事務所が教えること教えないことと育成がうまい事務所の見分け方.md",
+   "blog/articles_note/281_ガチ恋とはライバーとリスナーさんの恋愛と距離感気持ちを向けられたときの対処.md",
+   "blog/articles_note/282_ライブ配信のカメラの位置角度はスマホの高さ距離向きで見やすい顔になる置き方.md",
+   "blog/articles_note/283_ライバースカウト代行とは外注する前に知っておきたいことと代理店が自分で続けられる入口.md",
+   "blog/articles_note/284_TikTokLIVEのモデレーターとはできること設定の流れ誰に頼むかと頼むときの伝え方.md",
+   "blog/articles_note/285_初見さんとはライブ配信の初見さんの意味と初めて来た人への挨拶最初の一言.md",
+   "blog/articles_note/286_ライバーマネージャーの1on1は何を話す担当ライバーと定期的に話す5つのことと聞き方の型.md",
+   "blog/articles_note/287_ライブ配信でマスクはありマスク配信のメリット気をつけること顔出しなしとの違い.md",
+   "blog/articles_note/288_40代50代女性でもライバーはできるこの年齢でと迷う人が応援される理由と始める前の準備.md",
+   "blog/articles_note/289_ライバー代理店の報酬の仕組みとは何に対して支払われどうやって毎月積み上がるのか.md",
    "blog/articles_note/28_ライバー1日スケジュール.md",
+   "blog/articles_note/290_ライバー代理店は儲かる儲かる代理店と儲からない代理店を分ける続く人数の考え方.md",
+   "blog/articles_note/291_ライバー代理店で稼げない原因は収入が増えない人がつまずいている6つの段階と直し方.md",
+   "blog/articles_note/292_ライバーマネージャーの年収収入は何で決まる雇用業務委託代理店で変わる稼ぎ方の違い.md",
+   "blog/articles_note/293_ライバー代理店の初期費用はいくら加盟金保証金なしで始められる理由と実際にかかるお金.md",
+   "blog/articles_note/294_ライバー代理店は怪しい稼げると言われる理由と怪しい代理店募集の見分け方.md",
+   "blog/articles_note/295_ストック型の副業とは毎月ゼロからにならない副業の条件とライバー代理店が当てはまる理由.md",
+   "blog/articles_note/296_ライバー代理店とアフィリエイトの違い紹介して終わりの副業と育てて積み上がる副業.md",
+   "blog/articles_note/297_ライバー代理店の契約で確かめること報酬の条件継続期間やめるときで後悔しないためのチェックリスト.md",
+   "blog/articles_note/298_ライバー代理店の始め方最初の担当ライバーと出会うまでの5ステップと収入が積み上がり始めるまでの流れ.md",
+   "blog/articles_note/299_男性ライバーにおすすめのライバー事務所の選び方男でも稼げる事務所を見分ける4つのポイント.md",
    "blog/articles_note/29_ライバー事務所怪しい見分け方.md",
+   "blog/articles_note/300_40代50代におすすめのライバー事務所の選び方この年齢で大丈夫と迷う人が確認すべき4つのこと.md",
+   "blog/articles_note/301_ポコチャで事務所を移籍したい人へ移籍先の選び方と今の事務所で確かめておくこと.md",
+   "blog/articles_note/302_ライバー事務所のサポート内容とは何をしてくれるのか初心者が所属前に確かめる5つのこと.md",
+   "blog/articles_note/303_ライバー事務所は大手と小規模どっちがいい規模より先に見るべき4つのこと.md",
+   "blog/articles_note/304_富山福井でライバー事務所を探している人へ北陸に住んでいても所属できる理由と選び方.md",
+   "blog/articles_note/305_ポコチャのエールとはプチファンコアファンとの関係とエールが貯まる応援.md",
+   "blog/articles_note/306_ポコチャのおしのび配信とは誰に表示されるのか使える条件と新しいリスナーさんを迎える使い方.md",
+   "blog/articles_note/307_ポコチャのタグとはタグの付け方誰が付けられるか話題タイムラインとの関係.md",
+   "blog/articles_note/308_ポコチャのアシスタントとはできること任命できる人数と頼むときに決めておくこと.md",
    "blog/articles_note/30_ライバーファン増やし方.md",
    "blog/articles_note/31_ライバーメンタルケア.md",
    "blog/articles_note/32_ライバー事務所移籍変更方法.md",

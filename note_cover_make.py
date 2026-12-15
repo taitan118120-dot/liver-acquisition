@@ -111,6 +111,11 @@ BG_STYLE = (
 
 # 記事テーマ→背景プロンプトの手がかり（タイトルに含まれる語で拾う）
 BG_HINTS = [
+    # 2026-12-15 補充 #305-308（Pococha公式機能の用語解説）
+    ("エール", "close-up of a bunch of yellow tulips in a clear glass vase next to a smartphone on a small stand on a wooden desk, the tulips are the main subject on the right side, warm soft light"),
+    ("おしのび配信", "close-up of a smartphone on a small stand glowing softly in a dim cozy room next to a small desk lamp and a cup of tea, the smartphone is the main subject on the right side, quiet night atmosphere"),
+    ("の「タグ」", "close-up of a single blue flower in a small white bud vase on a wooden desk, a smartphone on a stand blurred behind it, no text, the vase is the main subject on the right side, bright morning light"),
+    ("アシスタント", "close-up of two coffee mugs side by side on a wooden desk next to a smartphone on a stand and a small potted plant, the mugs are the main subject on the right side, warm evening light"),
     # 2026-11-22 補充 #279-288（タイトル語で拾う。汎用語「顔出しなし」「TikTok」「代理店」より先に置く）
     ("辞める理由", "close-up of a warm mug of tea and a closed notebook on a wooden desk by a window, a small potted plant behind them, the mug is the main subject on the right side, soft evening light"),
     ("ライバー育成", "close-up of an open spiral notebook with a handwritten checklist and a pen lying on it, a smartphone on a small stand behind it, bright wooden desk, the notebook is the main subject on the right side, morning sunlight"),

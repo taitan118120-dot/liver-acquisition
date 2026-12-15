@@ -994,7 +994,10 @@ def fetch_published_title_key_map():
     creator contents API は「公開中」の記事しか返さないため、退役済み（非公開）記事は
     自然に載らない＝更新対象から除外される（これが再公開事故の再発防止の要）。"""
     key_map = {}
-    for page in range(1, 30):
+    # 1ページ6件。以前は range(1, 30)＝最大174本で打ち切っていて、公開が174本を超えた
+    # 2026-10以降、古い記事の --update が「公開一覧に無い＝退役済み」として黙ってスキップ
+    # されていた（2026-12-15 #46/#49/#72 で発覚）。isLastPage まで読む。
+    for page in range(1, 1000):
         try:
             r = requests.get(
                 f"{NOTE_API_BASE}/v2/creators/{NOTE_CREATOR}/contents",
