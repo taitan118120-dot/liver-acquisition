@@ -301,8 +301,8 @@ def main():
                 continue
             old, new = e
             c = text.count(old)
-            if c == 0 and new in text:
-                continue  # 適用済み
+            if new in text:
+                continue  # 適用済み（new が old を含む置換も、new が既にあれば二重に入れない。2026-12-18 #02/#45で重複が出た）
             if c != 1:
                 errors.append(f"#{num} 出現{c}回: {old[:40]}…")
                 continue
