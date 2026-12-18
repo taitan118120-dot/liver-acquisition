@@ -111,6 +111,9 @@ BG_STYLE = (
 
 # 記事テーマ→背景プロンプトの手がかり（タイトルに含まれる語で拾う）
 BG_HINTS = [
+    # 2026-12-18 補充 #309-310（Pococha 2026年11月の新制度）
+    ("ステージ制度", "close-up of a small green potted plant sitting on top of a neat stack of three books on a wooden desk, sharp focus, the plant and books are the main subject in the center, bright soft daylight"),
+    ("おやすみチケットPlus", "close-up of a white mug of herbal tea and a folded soft blanket on a bed beside a smartphone, the mug is the main subject on the right side, calm warm light"),
     # 2026-12-15 補充 #305-308（Pococha公式機能の用語解説）
     ("エール", "close-up of a bunch of yellow tulips in a clear glass vase next to a smartphone on a small stand on a wooden desk, the tulips are the main subject on the right side, warm soft light"),
     ("おしのび配信", "close-up of a smartphone on a small stand glowing softly in a dim cozy room next to a small desk lamp and a cup of tea, the smartphone is the main subject on the right side, quiet night atmosphere"),
