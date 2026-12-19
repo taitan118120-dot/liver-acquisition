@@ -70,7 +70,8 @@ jobs:
 
           if [ "$ATTEMPT" -ge 2 ]; then
             # 2回目以降はGitHubインフラ起因の失敗のみ対象（コード起因の失敗をループさせない）
-            infra_regex='Failed to resolve action download info|An error occurred while sending the request|Internal server error|lost communication with the server|received a shutdown signal|did not respond to a cancelation|deprovision'
+            # 「The requested URL returned error: 5xx」は checkout の git 取得が GitHub 側 503 等で落ちた場合（2026-12-18 20:08Z に発生）
+            infra_regex='Failed to resolve action download info|An error occurred while sending the request|Internal server error|lost communication with the server|received a shutdown signal|did not respond to a cancelation|deprovision|The requested URL returned error: 5[0-9][0-9]'
             messages=$(get_failure_messages)
             echo "失敗ジョブのエラー内容:"
             echo "$messages"

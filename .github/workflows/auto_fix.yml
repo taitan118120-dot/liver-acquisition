@@ -24,13 +24,13 @@ jobs:
     permissions:
       issues: write
       actions: read
-      contents: read   # guard_comment.js を取るチェックアウトに必要
+      contents: read   # guard_comment.js を contents API で取るのに必要
     steps:
-      # guard_comment.js を使うためだけの最小チェックアウト（workflow_run は既定でコードを持たない）
-      - uses: actions/checkout@v5
-        with:
-          sparse-checkout: .github/scripts
-
+      # 2026-12-19: 以前は guard_comment.js を取るためだけに actions/checkout していたが、
+      # 2026-12-18 20:08Z に GitHub の git 取得が 503 を返す障害が起き、
+      # 通知したかった「Note記事 自動投稿」と一緒にこの通知ジョブまで checkout で落ちた
+      # （同時刻、API だけで動く 失敗ジョブ自動リトライ は成功していた）。
+      # 通知役が git に依存すると、git 障害のときにちょうど黙るので、REST API で読み込む。
       - name: Create or update issue on workflow failure
         uses: actions/github-script@v7
         with:
@@ -68,7 +68,16 @@ jobs:
             // recomment に Run ID や時刻を混ぜないこと。混ぜると同一判定が毎回外れて
             // 元の毎ラン投稿に逆戻りする（先頭の「再検知:」行だけは比較から除かれる）。
             // 最新の失敗ランはIssue本文のURLではなくActionsタブで追う運用に倒した。
-            const guard = require('./.github/scripts/guard_comment.js');
+            const { data: file } = await github.rest.repos.getContent({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path: '.github/scripts/guard_comment.js',
+              ref: context.sha,
+            });
+            const src = Buffer.from(file.content, 'base64').toString('utf8');
+            const mod = { exports: {} };
+            new Function('module', 'exports', src)(mod, mod.exports);
+            const guard = mod.exports;
             const result = await guard.notify({
               github, context, title, body,
               recomment: [
