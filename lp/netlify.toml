@@ -6,7 +6,11 @@
   # 退化し「作業ツリー vs HEAD＝差分なし」で常に exit 0 ＝ 永久にスキップし続ける。
   # 実際に 2026-08-24〜09-11 のビルド40件が全部この理由でキャンセルされていた。
   # そのため ref が使えないときは必ずビルドする（非0で終わる）ようガードを付ける。
-  ignore = '[ -n "$CACHED_COMMIT_REF" ] && git cat-file -e "$CACHED_COMMIT_REF^{commit}" 2>/dev/null && git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- .'
+  # ⚠️ ビルドキャッシュが無いとき Netlify は CACHED_COMMIT_REF に COMMIT_REF と同じ値を入れてくる。
+  # 同じ版どうしの diff は必ず空＝スキップになり、スキップはキャッシュを残さないので自力で戻らない。
+  # 2026-12-23、10/26 以来2か月正常ビルドが無くキャッシュが消えていたため、lp/ を変えた 6e62b03d も
+  # キャンセルされた。同じ値のときもビルドする。
+  ignore = '[ -n "$CACHED_COMMIT_REF" ] && [ "$CACHED_COMMIT_REF" != "$COMMIT_REF" ] && git cat-file -e "$CACHED_COMMIT_REF^{commit}" 2>/dev/null && git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- .'
 
 # トップ（/）は /beginner/ へ 301 で飛ばす。status = 200 の書き換えにしてはいけない。
 # beginner/index.html は style.css / script.js を相対パスで読むので、URLが / のままだと
