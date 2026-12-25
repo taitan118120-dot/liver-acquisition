@@ -948,7 +948,7 @@ class WebhookHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "text/plain")
         self.end_headers()
         self.wfile.write(
-            "TAITAN PRO LINE Bot is running (v37.1-voice-faceless-facts) "
+            "TAITAN PRO LINE Bot is running (v37.2-newcomer-facts) "
             f"quick_reply={QUICK_REPLY_CHECK}".encode("utf-8")
         )
 
