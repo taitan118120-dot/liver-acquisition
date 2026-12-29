@@ -111,6 +111,13 @@ BG_STYLE = (
 
 # 記事テーマ→背景プロンプトの手がかり（タイトルに含まれる語で拾う）
 BG_HINTS = [
+    # 2026-12-29 補充 #312-317（AIの答えに空きがあった質問）
+    ("30代未経験", "close-up of a silver laptop closed on a wooden desk with a white coffee mug on the right side, no text, the mug is the main subject, warm evening light"),
+    ("地方在住", "close-up of a small glass vase with yellow wildflowers on a wooden windowsill, green hills blurred outside, no text, the vase is the main subject on the right side, bright morning light"),
+    ("元トップライバー", "close-up of a small golden trophy cup on a wooden desk next to a smartphone on a stand, no text, no letters, the trophy is the main subject on the right side, warm light"),
+    ("両方に対応", "close-up of a pair of white over-ear headphones lying on a wooden desk, no text, the headphones are the main subject on the right side, bright soft light"),
+    ("TAITAN PRO（タイタンプロ）とは", "close-up of a pink neon heart shaped lamp glowing on a wooden desk next to a small green plant, no text, no letters, the heart lamp is the main subject on the right side, cozy evening"),
+    ("石川県でライバー事務所の代理店", "close-up of a green ceramic teapot and a small tea cup on a wooden table by a window, no text, the teapot is the main subject on the right side, soft daylight"),
     # 2026-12-29 補充 #311（代理店の募集先の比べ方）
     ("代理店募集はどう選ぶ", "close-up of two different potted green plants side by side on a wooden desk next to a closed notebook, no text, the plants are the main subject in the center, bright morning light"),
     # 2026-12-18 補充 #309-310（Pococha 2026年11月の新制度）
