@@ -111,6 +111,8 @@ BG_STYLE = (
 
 # 記事テーマ→背景プロンプトの手がかり（タイトルに含まれる語で拾う）
 BG_HINTS = [
+    # 2026-12-29 補充 #311（代理店の募集先の比べ方）
+    ("代理店募集はどう選ぶ", "close-up of two different potted green plants side by side on a wooden desk next to a closed notebook, no text, the plants are the main subject in the center, bright morning light"),
     # 2026-12-18 補充 #309-310（Pococha 2026年11月の新制度）
     ("ステージ制度", "close-up of a small green potted plant sitting on top of a neat stack of three books on a wooden desk, sharp focus, the plant and books are the main subject in the center, bright soft daylight"),
     ("おやすみチケットPlus", "close-up of a white mug of herbal tea and a folded soft blanket on a bed beside a smartphone, the mug is the main subject on the right side, calm warm light"),
