@@ -1205,6 +1205,21 @@ def _inplace_update_note(key, note_id, title, body_html):
     return True
 
 
+def _sync_ledger_title(article_num, title):
+    """改題して更新した記事の台帳タイトルを合わせる（同じなら何もしない）。
+
+    save_key_link() は key が同じだと何も書かないので、--update で改題しても台帳だけ
+    旧タイトルのまま残り、台帳番犬が title_drift で赤くなっていた（2026-12-28の#9/#33/#72）。
+    台帳の書き込み失敗で更新そのものは失敗扱いにしない（記事はもう公開されている）。
+    """
+    try:
+        if note_keys_registry.save_keymap_titles(
+                [{"num": str(article_num), "live": title.strip()}]):
+            print(f"  [台帳] タイトル更新: #{article_num}")
+    except Exception as e:
+        print(f"  [台帳] ⚠️ タイトル更新に失敗: {e}")
+
+
 def update_article(article_num, key_map=None, dry_run=False, accept_fuzzy=False):
     """既存の公開記事を in-place で更新する（新規再投稿しない）。
     ローカルMarkdownの最新本文を、公開中の記事の note id に対して
@@ -1268,6 +1283,7 @@ def update_article(article_num, key_map=None, dry_run=False, accept_fuzzy=False)
         _inplace_update_note(key, note_id, title, body_html)
         url = f"https://note.com/{NOTE_CREATOR}/n/{key}"
         print(f"  更新成功（in-place）: {url}")
+        _sync_ledger_title(article_num, title)
 
         # 公開PUTはタグを消すため必ずUIで復元し、eyecatchも検証・修復する
         tags_ok = _guard_tags_after_publish(url, article_num, title)

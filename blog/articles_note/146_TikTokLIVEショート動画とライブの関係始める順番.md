@@ -140,7 +140,7 @@
 ## 関連記事
 
 - [TikTok LIVE 始め方完全ガイド｜元Sランクが「最速で配信解禁→月20万円」までの全手順を公開](https://note.com/taitan_118/n/nf70121f2fda2)
-- [TikTok LIVE フォロワー1000人を集める方法｜TikTok配信ライバー約50名の実データ全公開](https://note.com/taitan_118/n/ndc2f493ebdde)
+- [TikTok LIVE フォロワー1000人を集める方法｜プロフィール・投稿・コラボの順に進めるロードマップ](https://note.com/taitan_118/n/ndc2f493ebdde)
 - [TikTok LIVE 最初の30日間ロードマップ｜初配信から「稼げる枠」の土台づくりまで週ごとに解説](https://note.com/taitan_118/n/n9352e15a2091)
 
 ---

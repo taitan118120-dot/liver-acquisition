@@ -148,7 +148,7 @@ TikTok LIVEの視聴者は、フォローしている人だけでなく、**お�
 
 - [TikTok LIVE の視聴者はどこから来るのか｜流入経路ごとの増やし方【2026年版】](https://note.com/taitan_118/n/ne8e18b9278bc)
 - [配信の枠タイトルの付け方｜「入ってみようかな」と思わせる一行の作り方【2026年版】](https://note.com/taitan_118/n/n22d735d2f3d6)
-- [TikTok LIVE フォロワー1000人を集める方法｜TikTok配信ライバー約50名の実データ全公開【2026年版】](https://note.com/taitan_118/n/ndc2f493ebdde)
+- [TikTok LIVE フォロワー1000人を集める方法｜プロフィール・投稿・コラボの順に進めるロードマップ【2026年版】](https://note.com/taitan_118/n/ndc2f493ebdde)
 
 ---
 

@@ -133,7 +133,7 @@ TikTok は動画のプラットフォームです。**動画を出さずにラ�
 
 この形を6〜8週間続けると、②の経路が育ちます。**先にフォロワーを集めてから配信、ではなく、配信しながら動画で集める**のが早いです。
 
-フォロワーを増やす具体策は[TikTok LIVE フォロワー1000人を集める方法](https://note.com/taitan_118/n/ndc2f493ebdde)に、TikTok配信をしている所属ライバー約50名のデータをもとにまとめています。
+フォロワーを増やす具体策は[TikTok LIVE フォロワー1000人を集める方法](https://note.com/taitan_118/n/ndc2f493ebdde)にまとめています。
 
 ---
 
@@ -180,7 +180,7 @@ TikTok LIVE で収入がどう作られるかは、[収益化完全ガイド](ht
 ## 関連記事
 
 - [【2026年最新】TikTokLIVE 収益化完全ガイド｜条件・ギフト換金率・月収目安・他アプリ比較](https://note.com/taitan_118/n/nadf7bf475ea9)
-- [TikTok LIVE フォロワー1000人を集める方法｜TikTok配信ライバー約50名の実データ全公開](https://note.com/taitan_118/n/ndc2f493ebdde)
+- [TikTok LIVE フォロワー1000人を集める方法｜プロフィール・投稿・コラボの順に進めるロードマップ](https://note.com/taitan_118/n/ndc2f493ebdde)
 - [TikTok LIVE は何時に配信すればいい？｜時間帯の選び方と「人が集まる枠」の作り方](https://note.com/taitan_118/n/nbc72e114ec01)
 
 ---
